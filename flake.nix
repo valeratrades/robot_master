@@ -49,10 +49,11 @@
             py = v_flakes.py {
               inherit pkgs;
             };
+            oldestSupportedVersion = "nightly-${v_flakes.rs.nightly_version}";
             github = v_flakes.github {
               inherit pkgs pname rs py;
               enable = true;
-              lastSupportedVersion = "nightly-${v_flakes.rs.nightly_version}";
+              inherit oldestSupportedVersion;
               jobs.default = true;
               gitlabSync.mirrorBaseUrl = "https://gitlab.isima.fr/vasakharov";
               gitignore.extra = "docs/references/**/*.pdf\ndocs/references/**/*.tar.gz";
@@ -60,7 +61,7 @@
             readme = v_flakes.readme-fw {
               inherit pkgs pname;
               defaults = true;
-              lastSupportedVersion = "nightly-1.92";
+              inherit oldestSupportedVersion;
               rootDir = ./.;
               badges = [ "msrv" "crates_io" "docs_rs" "loc" "ci" ];
             };
